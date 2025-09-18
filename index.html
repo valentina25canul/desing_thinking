@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Thinking - Presentación Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slide-enter { opacity: 0; transform: translateX(50px); }
+        .slide-active { opacity: 1; transform: translateX(0); transition: all 0.5s ease; }
+        .phase-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .progress-bar { transition: width 0.5s ease; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen text-white">
+    <!-- Header -->
+    <header class="p-6 border-b border-white/20">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                Design Thinking
+            </h1>
+            <div class="flex space-x-4">
+                <button onclick="previousSlide()" class="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 transition-colors">
+                    ← Anterior
+                </button>
+                <button onclick="nextSlide()" class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg hover:from-yellow-600 hover:to-orange-600 transition-colors">
+                    Siguiente →
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-white/20 h-2">
+        <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-yellow-400 to-orange-500" style="width: 16.67%"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-6">
+        <!-- Slide 1: Introducción -->
+        <div id="slide1" class="slide slide-active">
+            <div class="text-center py-20">
+                <div class="mb-8">
+                    <div class="w-32 h-32 mx-auto bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="text-5xl font-bold mb-6">¿Qué es Design Thinking?</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Una metodología centrada en el usuario que utiliza herramientas de diseño para integrar las necesidades de las personas, las posibilidades de la tecnología y los requisitos para el éxito empresarial.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-lg font-semibold mb-2">👥 Centrado en el Usuario</h3>
+                        <p class="text-gray-300">Pone a las personas en el centro del proceso</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-lg font-semibold mb-2">🔄 Iterativo</h3>
+                        <p class="text-gray-300">Proceso no lineal de mejora continua</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-lg font-semibold mb-2">🎯 Orientado a Soluciones</h3>
+                        <p class="text-gray-300">Busca resolver problemas reales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Las 5 Fases -->
+        <div id="slide2" class="slide slide-enter hidden">
+            <div class="py-12">
+                <h2 class="text-4xl font-bold text-center mb-12">Las 5 Fases del Design Thinking</h2>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <div class="phase-card bg-gradient-to-br from-red-500 to-pink-600 p-6 rounded-xl text-center cursor-pointer" onclick="showPhaseDetail(1)">
+                        <div class="text-4xl mb-4">🔍</div>
+                        <h3 class="font-bold text-lg mb-2">1. Empatizar</h3>
+                        <p class="text-sm opacity-90">Comprender al usuario</p>
+                    </div>
+                    <div class="phase-card bg-gradient-to-br from-orange-500 to-yellow-500 p-6 rounded-xl text-center cursor-pointer" onclick="showPhaseDetail(2)">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h3 class="font-bold text-lg mb-2">2. Definir</h3>
+                        <p class="text-sm opacity-90">Enfocar el problema</p>
+                    </div>
+                    <div class="phase-card bg-gradient-to-br from-green-500 to-teal-500 p-6 rounded-xl text-center cursor-pointer" onclick="showPhaseDetail(3)">
+                        <div class="text-4xl mb-4">💡</div>
+                        <h3 class="font-bold text-lg mb-2">3. Idear</h3>
+                        <p class="text-sm opacity-90">Generar ideas</p>
+                    </div>
+                    <div class="phase-card bg-gradient-to-br from-blue-500 to-purple-500 p-6 rounded-xl text-center cursor-pointer" onclick="showPhaseDetail(4)">
+                        <div class="text-4xl mb-4">🛠️</div>
+                        <h3 class="font-bold text-lg mb-2">4. Prototipar</h3>
+                        <p class="text-sm opacity-90">Crear soluciones</p>
+                    </div>
+                    <div class="phase-card bg-gradient-to-br from-purple-500 to-indigo-500 p-6 rounded-xl text-center cursor-pointer" onclick="showPhaseDetail(5)">
+                        <div class="text-4xl mb-4">🧪</div>
+                        <h3 class="font-bold text-lg mb-2">5. Testear</h3>
+                        <p class="text-sm opacity-90">Validar ideas</p>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <p class="text-gray-300">Haz clic en cualquier fase para explorar más detalles</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Empatizar -->
+        <div id="slide3" class="slide slide-enter hidden">
+            <div class="py-12">
+                <div class="flex items-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-2xl">🔍</span>
+                    </div>
+                    <h2 class="text-4xl font-bold">1. Empatizar</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">¿Qué es?</h3>
+                        <p class="text-lg text-gray-300 mb-6">
+                            La primera fase consiste en comprender profundamente a los usuarios, sus necesidades, pensamientos, emociones y motivaciones.
+                        </p>
+                        <h3 class="text-2xl font-semibold mb-4">Herramientas:</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-3"></span>
+                                Entrevistas en profundidad
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-3"></span>
+                                Observación directa
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-3"></span>
+                                Mapas de empatía
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-3"></span>
+                                Journey maps
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-xl font-semibold mb-4">💡 Consejo Clave</h3>
+                        <p class="text-gray-300 mb-4">
+                            "No asumas, pregunta. Los usuarios pueden sorprenderte con insights que nunca imaginaste."
+                        </p>
+                        <div class="bg-red-500/20 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Ejemplo práctico:</h4>
+                            <p class="text-sm text-gray-300">
+                                Al diseñar una app de transporte, descubrimos que los usuarios no solo querían llegar rápido, sino sentirse seguros durante el viaje.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Definir -->
+        <div id="slide4" class="slide slide-enter hidden">
+            <div class="py-12">
+                <div class="flex items-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-2xl">🎯</span>
+                    </div>
+                    <h2 class="text-4xl font-bold">2. Definir</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">¿Qué es?</h3>
+                        <p class="text-lg text-gray-300 mb-6">
+                            Sintetizar las observaciones en una definición clara del problema central que necesita ser resuelto.
+                        </p>
+                        <h3 class="text-2xl font-semibold mb-4">Herramientas:</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                Point of View (POV)
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                Declaración del problema
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                Personas
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                                Preguntas "¿Cómo podríamos...?"
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-xl font-semibold mb-4">🎯 Fórmula POV</h3>
+                        <div class="bg-orange-500/20 p-4 rounded-lg mb-4">
+                            <p class="font-mono text-sm">
+                                [Usuario] necesita [necesidad] porque [insight]
+                            </p>
+                        </div>
+                        <h4 class="font-semibold mb-2">Ejemplo:</h4>
+                        <p class="text-sm text-gray-300">
+                            "Los estudiantes universitarios necesitan una forma rápida de encontrar compañeros de estudio porque se sienten abrumados estudiando solos para los exámenes."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Idear -->
+        <div id="slide5" class="slide slide-enter hidden">
+            <div class="py-12">
+                <div class="flex items-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-2xl">💡</span>
+                    </div>
+                    <h2 class="text-4xl font-bold">3. Idear</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">¿Qué es?</h3>
+                        <p class="text-lg text-gray-300 mb-6">
+                            Generar una amplia gama de ideas creativas y soluciones innovadoras al problema definido.
+                        </p>
+                        <h3 class="text-2xl font-semibold mb-4">Técnicas:</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Brainstorming
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Brainwriting
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                SCAMPER
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Mapas mentales
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-xl font-semibold mb-4">🚀 Reglas de Oro</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-sm">Cantidad sobre calidad</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-sm">No juzgar las ideas</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-sm">Ideas salvajes bienvenidas</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-sm">Construir sobre las ideas de otros</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Prototipar -->
+        <div id="slide6" class="slide slide-enter hidden">
+            <div class="py-12">
+                <div class="flex items-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-2xl">🛠️</span>
+                    </div>
+                    <h2 class="text-4xl font-bold">4. Prototipar</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">¿Qué es?</h3>
+                        <p class="text-lg text-gray-300 mb-6">
+                            Crear versiones experimentales del producto para investigar las soluciones generadas en la fase anterior.
+                        </p>
+                        <h3 class="text-2xl font-semibold mb-4">Tipos de Prototipos:</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Sketches y wireframes
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Prototipos en papel
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Mockups digitales
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Prototipos funcionales
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-xl font-semibold mb-4">⚡ Principios Clave</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-500/20 p-3 rounded-lg">
+                                <h4 class="font-semibold text-sm mb-1">Rápido y Barato</h4>
+                                <p class="text-xs text-gray-300">Invierte poco tiempo y recursos</p>
+                            </div>
+                            <div class="bg-blue-500/20 p-3 rounded-lg">
+                                <h4 class="font-semibold text-sm mb-1">Falla Rápido</h4>
+                                <p class="text-xs text-gray-300">Aprende de los errores temprano</p>
+                            </div>
+                            <div class="bg-blue-500/20 p-3 rounded-lg">
+                                <h4 class="font-semibold text-sm mb-1">Comunica Ideas</h4>
+                                <p class="text-xs text-gray-300">Hace tangible lo abstracto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Testear -->
+        <div id="slide7" class="slide slide-enter hidden">
+            <div class="py-12">
+                <div class="flex items-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-full flex items-center justify-center mr-6">
+                        <span class="text-2xl">🧪</span>
+                    </div>
+                    <h2 class="text-4xl font-bold">5. Testear</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">¿Qué es?</h3>
+                        <p class="text-lg text-gray-300 mb-6">
+                            Probar los prototipos con usuarios reales para obtener feedback y refinar las soluciones.
+                        </p>
+                        <h3 class="text-2xl font-semibold mb-4">Métodos:</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Tests de usabilidad
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Entrevistas post-test
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                A/B Testing
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Feedback sessions
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl backdrop-blur-sm">
+                        <h3 class="text-xl font-semibold mb-4">🔄 Ciclo de Aprendizaje</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between bg-purple-500/20 p-3 rounded-lg">
+                                <span class="text-sm">Hipótesis</span>
+                                <span class="text-xs">→</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-purple-500/20 p-3 rounded-lg">
+                                <span class="text-sm">Experimento</span>
+                                <span class="text-xs">→</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-purple-500/20 p-3 rounded-lg">
+                                <span class="text-sm">Resultados</span>
+                                <span class="text-xs">→</span>
+                            </div>
+                            <div class="bg-purple-500/20 p-3 rounded-lg">
+                                <span class="text-sm">Aprendizaje</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Actividad Práctica -->
+        <div id="slide8" class="slide slide-enter hidden">
+            <div class="py-8">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-r from-emerald-400 to-cyan-500 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-3xl">🎯</span>
+                    </div>
+                    <h2 class="text-4xl font-bold mb-4">¡Hora de Practicar!</h2>
+                    <p class="text-xl text-gray-300">Aplica el Design Thinking con este ejercicio interactivo</p>
+                </div>
+
+                <!-- Scenario Selection -->
+                <div id="scenarioSelection" class="mb-8">
+                    <h3 class="text-2xl font-semibold text-center mb-6">Elige tu Desafío</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="scenario-card bg-gradient-to-br from-blue-500 to-purple-600 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="selectScenario('app')">
+                            <div class="text-4xl mb-4 text-center">📱</div>
+                            <h4 class="font-bold text-lg mb-2 text-center">App de Productividad</h4>
+                            <p class="text-sm text-center opacity-90">Diseña una app para estudiantes universitarios que los ayude a organizarse mejor</p>
+                        </div>
+                        <div class="scenario-card bg-gradient-to-br from-green-500 to-teal-600 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="selectScenario('restaurant')">
+                            <div class="text-4xl mb-4 text-center">🍽️</div>
+                            <h4 class="font-bold text-lg mb-2 text-center">Experiencia Restaurante</h4>
+                            <p class="text-sm text-center opacity-90">Mejora la experiencia de pedidos en un restaurante de comida rápida</p>
+                        </div>
+                        <div class="scenario-card bg-gradient-to-br from-orange-500 to-red-600 p-6 rounded-xl cursor-pointer hover:scale-105 transition-transform" onclick="selectScenario('transport')">
+                            <div class="text-4xl mb-4 text-center">🚌</div>
+                            <h4 class="font-bold text-lg mb-2 text-center">Transporte Público</h4>
+                            <p class="text-sm text-center opacity-90">Rediseña la experiencia de usar transporte público en tu ciudad</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Phases -->
+                <div id="activityContent" class="hidden">
+                    <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm mb-6">
+                        <h3 id="scenarioTitle" class="text-2xl font-bold mb-2"></h3>
+                        <p id="scenarioDescription" class="text-gray-300"></p>
+                    </div>
+
+                    <!-- Phase Navigation -->
+                    <div class="flex justify-center mb-8">
+                        <div class="flex space-x-2">
+                            <button id="phaseBtn1" class="phase-btn bg-red-500 text-white px-4 py-2 rounded-lg font-semibold" onclick="showActivityPhase(1)">1. Empatizar</button>
+                            <button id="phaseBtn2" class="phase-btn bg-gray-600 text-gray-300 px-4 py-2 rounded-lg" onclick="showActivityPhase(2)">2. Definir</button>
+                            <button id="phaseBtn3" class="phase-btn bg-gray-600 text-gray-300 px-4 py-2 rounded-lg" onclick="showActivityPhase(3)">3. Idear</button>
+                            <button id="phaseBtn4" class="phase-btn bg-gray-600 text-gray-300 px-4 py-2 rounded-lg" onclick="showActivityPhase(4)">4. Prototipar</button>
+                            <button id="phaseBtn5" class="phase-btn bg-gray-600 text-gray-300 px-4 py-2 rounded-lg" onclick="showActivityPhase(5)">5. Testear</button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 1: Empatizar -->
+                    <div id="activityPhase1" class="activity-phase">
+                        <div class="bg-red-500/20 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold mb-4 flex items-center">
+                                <span class="text-2xl mr-3">🔍</span>
+                                Fase 1: Empatizar
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="font-semibold mb-3">Preguntas para investigar:</h5>
+                                    <div id="empathyQuestions" class="space-y-2"></div>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-3">Tus observaciones:</h5>
+                                    <textarea id="empathyNotes" class="w-full h-32 p-3 bg-white/10 rounded-lg text-white placeholder-gray-400 resize-none" placeholder="Escribe tus insights sobre los usuarios..."></textarea>
+                                    <button onclick="savePhaseData(1)" class="mt-3 px-4 py-2 bg-red-500 hover:bg-red-600 rounded-lg transition-colors">Guardar y Continuar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2: Definir -->
+                    <div id="activityPhase2" class="activity-phase hidden">
+                        <div class="bg-orange-500/20 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold mb-4 flex items-center">
+                                <span class="text-2xl mr-3">🎯</span>
+                                Fase 2: Definir
+                            </h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-semibold mb-2">Define tu Point of View (POV):</h5>
+                                    <div class="bg-white/10 p-4 rounded-lg">
+                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">Usuario:</label>
+                                                <input id="povUser" type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Ej: Estudiantes universitarios">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">Necesidad:</label>
+                                                <input id="povNeed" type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Ej: organizarse mejor">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">Insight:</label>
+                                                <input id="povInsight" type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Ej: se sienten abrumados">
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 p-3 bg-orange-500/20 rounded">
+                                            <p class="text-sm"><strong>Tu POV:</strong> <span id="povResult">Completa los campos arriba para ver tu declaración</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="savePhaseData(2)" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 rounded-lg transition-colors">Guardar y Continuar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3: Idear -->
+                    <div id="activityPhase3" class="activity-phase hidden">
+                        <div class="bg-green-500/20 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold mb-4 flex items-center">
+                                <span class="text-2xl mr-3">💡</span>
+                                Fase 3: Idear
+                            </h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-semibold mb-2">Brainstorming: ¿Cómo podríamos...?</h5>
+                                    <p class="text-sm text-gray-300 mb-3">Genera al menos 5 ideas diferentes. ¡No juzgues, solo crea!</p>
+                                    <div id="ideasContainer" class="space-y-2">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-green-400">💡</span>
+                                            <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea 1...">
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-green-400">💡</span>
+                                            <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea 2...">
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-green-400">💡</span>
+                                            <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea 3...">
+                                        </div>
+                                    </div>
+                                    <button onclick="addIdeaField()" class="mt-2 px-3 py-1 bg-green-600 hover:bg-green-700 rounded text-sm transition-colors">+ Agregar más ideas</button>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-2">Selecciona tu mejor idea:</h5>
+                                    <textarea id="selectedIdea" class="w-full h-20 p-3 bg-white/10 rounded-lg text-white placeholder-gray-400 resize-none" placeholder="Describe la idea que vas a desarrollar..."></textarea>
+                                </div>
+                                <button onclick="savePhaseData(3)" class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg transition-colors">Guardar y Continuar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 4: Prototipar -->
+                    <div id="activityPhase4" class="activity-phase hidden">
+                        <div class="bg-blue-500/20 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold mb-4 flex items-center">
+                                <span class="text-2xl mr-3">🛠️</span>
+                                Fase 4: Prototipar
+                            </h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-semibold mb-2">Diseña tu prototipo:</h5>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h6 class="text-sm font-medium mb-2">Características principales:</h6>
+                                            <div id="featuresContainer" class="space-y-2">
+                                                <input type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Característica 1...">
+                                                <input type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Característica 2...">
+                                                <input type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Característica 3...">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h6 class="text-sm font-medium mb-2">Sketch de tu idea:</h6>
+                                            <div class="bg-white/10 p-4 rounded-lg h-40 flex items-center justify-center border-2 border-dashed border-gray-400">
+                                                <p class="text-gray-400 text-center">
+                                                    📝<br>
+                                                    Dibuja tu prototipo en papel<br>
+                                                    o describe cómo se vería
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-2">Descripción del prototipo:</h5>
+                                    <textarea id="prototypeDescription" class="w-full h-24 p-3 bg-white/10 rounded-lg text-white placeholder-gray-400 resize-none" placeholder="Describe cómo funciona tu prototipo..."></textarea>
+                                </div>
+                                <button onclick="savePhaseData(4)" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors">Guardar y Continuar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 5: Testear -->
+                    <div id="activityPhase5" class="activity-phase hidden">
+                        <div class="bg-purple-500/20 p-6 rounded-xl">
+                            <h4 class="text-xl font-bold mb-4 flex items-center">
+                                <span class="text-2xl mr-3">🧪</span>
+                                Fase 5: Testear
+                            </h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-semibold mb-2">Plan de testing:</h5>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">¿Con quién vas a testear?</label>
+                                            <input id="testUsers" type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Ej: 5 estudiantes universitarios">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">¿Qué quieres validar?</label>
+                                            <input id="testGoal" type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Ej: Si la navegación es intuitiva">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-2">Preguntas para el test:</h5>
+                                    <div id="testQuestions" class="space-y-2">
+                                        <input type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Pregunta 1...">
+                                        <input type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Pregunta 2...">
+                                        <input type="text" class="w-full p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Pregunta 3...">
+                                    </div>
+                                </div>
+                                <button onclick="completeActivity()" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-lg font-semibold transition-colors">¡Completar Actividad!</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Summary -->
+                    <div id="activityResults" class="hidden mt-8 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 p-6 rounded-xl">
+                        <h4 class="text-2xl font-bold mb-4 text-center">🎉 ¡Felicitaciones!</h4>
+                        <p class="text-center text-gray-300 mb-4">Has completado tu primer proyecto de Design Thinking</p>
+                        <div class="text-center">
+                            <button onclick="resetActivity()" class="px-6 py-2 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 rounded-lg font-semibold transition-colors">Intentar Otro Desafío</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center p-6 border-t border-white/20">
+        <p class="text-gray-400">Presentación Interactiva de Design Thinking</p>
+        <div class="flex justify-center space-x-4 mt-4">
+            <span id="slideIndicator" class="text-sm text-gray-300">Diapositiva 1 de 7</span>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function showSlide(slideNumber) {
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide${i}`);
+                slide.classList.add('hidden');
+                slide.classList.remove('slide-active');
+                slide.classList.add('slide-enter');
+            }
+
+            // Show current slide
+            const currentSlideElement = document.getElementById(`slide${slideNumber}`);
+            currentSlideElement.classList.remove('hidden');
+            setTimeout(() => {
+                currentSlideElement.classList.remove('slide-enter');
+                currentSlideElement.classList.add('slide-active');
+            }, 50);
+
+            // Update progress bar
+            const progressPercentage = (slideNumber / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+
+            // Update slide indicator
+            document.getElementById('slideIndicator').textContent = `Diapositiva ${slideNumber} de ${totalSlides}`;
+        }
+
+        // Activity Variables
+        let currentActivityPhase = 1;
+        let selectedScenario = null;
+        let activityData = {};
+
+        const scenarios = {
+            app: {
+                title: "App de Productividad para Estudiantes",
+                description: "Diseña una aplicación móvil que ayude a los estudiantes universitarios a organizarse mejor y gestionar su tiempo de estudio de manera más efectiva.",
+                questions: [
+                    "¿Cuáles son los principales desafíos que enfrentan los estudiantes para organizarse?",
+                    "¿Qué herramientas usan actualmente y qué les falta?",
+                    "¿En qué momentos del día se sienten más abrumados?",
+                    "¿Cómo prefieren recibir recordatorios y notificaciones?",
+                    "¿Qué los motiva a mantenerse organizados?"
+                ]
+            },
+            restaurant: {
+                title: "Experiencia de Pedidos en Restaurante",
+                description: "Mejora la experiencia completa de hacer pedidos en un restaurante de comida rápida, desde la llegada hasta recibir la comida.",
+                questions: [
+                    "¿Qué frustra más a los clientes al hacer pedidos?",
+                    "¿Cuánto tiempo están dispuestos a esperar?",
+                    "¿Prefieren interactuar con personas o con tecnología?",
+                    "¿Qué información necesitan para tomar decisiones?",
+                    "¿Cómo saben que su pedido está listo?"
+                ]
+            },
+            transport: {
+                title: "Experiencia de Transporte Público",
+                description: "Rediseña la experiencia de usar transporte público en tu ciudad para hacerla más eficiente, cómoda y confiable para los usuarios diarios.",
+                questions: [
+                    "¿Cuáles son los mayores problemas del transporte público actual?",
+                    "¿Qué información necesitan los usuarios antes y durante el viaje?",
+                    "¿Cómo afecta la incertidumbre en los horarios a los usuarios?",
+                    "¿Qué los haría sentir más seguros y cómodos?",
+                    "¿Cómo planifican actualmente sus rutas?"
+                ]
+            }
+        };
+
+        function selectScenario(scenarioKey) {
+            selectedScenario = scenarioKey;
+            const scenario = scenarios[scenarioKey];
+            
+            document.getElementById('scenarioTitle').textContent = scenario.title;
+            document.getElementById('scenarioDescription').textContent = scenario.description;
+            
+            // Load empathy questions
+            const questionsContainer = document.getElementById('empathyQuestions');
+            questionsContainer.innerHTML = '';
+            scenario.questions.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white/10 p-3 rounded-lg text-sm';
+                questionDiv.textContent = `• ${question}`;
+                questionsContainer.appendChild(questionDiv);
+            });
+            
+            document.getElementById('scenarioSelection').classList.add('hidden');
+            document.getElementById('activityContent').classList.remove('hidden');
+            showActivityPhase(1);
+        }
+
+        function showActivityPhase(phase) {
+            // Hide all phases
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`activityPhase${i}`).classList.add('hidden');
+                const btn = document.getElementById(`phaseBtn${i}`);
+                btn.classList.remove('bg-red-500', 'bg-orange-500', 'bg-green-500', 'bg-blue-500', 'bg-purple-500', 'text-white');
+                btn.classList.add('bg-gray-600', 'text-gray-300');
+            }
+            
+            // Show current phase
+            document.getElementById(`activityPhase${phase}`).classList.remove('hidden');
+            const currentBtn = document.getElementById(`phaseBtn${phase}`);
+            currentBtn.classList.remove('bg-gray-600', 'text-gray-300');
+            
+            // Set phase-specific colors
+            const colors = ['bg-red-500', 'bg-orange-500', 'bg-green-500', 'bg-blue-500', 'bg-purple-500'];
+            currentBtn.classList.add(colors[phase - 1], 'text-white');
+            
+            currentActivityPhase = phase;
+        }
+
+        function savePhaseData(phase) {
+            // Save data based on phase
+            switch(phase) {
+                case 1:
+                    activityData.empathy = document.getElementById('empathyNotes').value;
+                    break;
+                case 2:
+                    updatePOV();
+                    activityData.pov = {
+                        user: document.getElementById('povUser').value,
+                        need: document.getElementById('povNeed').value,
+                        insight: document.getElementById('povInsight').value
+                    };
+                    break;
+                case 3:
+                    const ideas = [];
+                    document.querySelectorAll('#ideasContainer input').forEach(input => {
+                        if (input.value.trim()) ideas.push(input.value);
+                    });
+                    activityData.ideas = ideas;
+                    activityData.selectedIdea = document.getElementById('selectedIdea').value;
+                    break;
+                case 4:
+                    const features = [];
+                    document.querySelectorAll('#featuresContainer input').forEach(input => {
+                        if (input.value.trim()) features.push(input.value);
+                    });
+                    activityData.prototype = {
+                        features: features,
+                        description: document.getElementById('prototypeDescription').value
+                    };
+                    break;
+            }
+            
+            // Move to next phase
+            if (phase < 5) {
+                showActivityPhase(phase + 1);
+            }
+        }
+
+        function updatePOV() {
+            const user = document.getElementById('povUser').value;
+            const need = document.getElementById('povNeed').value;
+            const insight = document.getElementById('povInsight').value;
+            
+            if (user && need && insight) {
+                document.getElementById('povResult').textContent = 
+                    `${user} necesita ${need} porque ${insight}`;
+            }
+        }
+
+        function addIdeaField() {
+            const container = document.getElementById('ideasContainer');
+            const ideaCount = container.children.length + 1;
+            
+            const ideaDiv = document.createElement('div');
+            ideaDiv.className = 'flex items-center space-x-2';
+            ideaDiv.innerHTML = `
+                <span class="text-green-400">💡</span>
+                <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea ${ideaCount}...">
+            `;
+            container.appendChild(ideaDiv);
+        }
+
+        function completeActivity() {
+            // Save final phase data
+            activityData.testing = {
+                users: document.getElementById('testUsers').value,
+                goal: document.getElementById('testGoal').value,
+                questions: []
+            };
+            
+            document.querySelectorAll('#testQuestions input').forEach(input => {
+                if (input.value.trim()) {
+                    activityData.testing.questions.push(input.value);
+                }
+            });
+            
+            // Show results
+            document.getElementById('activityPhase5').classList.add('hidden');
+            document.getElementById('activityResults').classList.remove('hidden');
+        }
+
+        function resetActivity() {
+            selectedScenario = null;
+            activityData = {};
+            currentActivityPhase = 1;
+            
+            // Reset all forms
+            document.querySelectorAll('input, textarea').forEach(element => {
+                element.value = '';
+            });
+            
+            // Reset POV result
+            document.getElementById('povResult').textContent = 'Completa los campos arriba para ver tu declaración';
+            
+            // Reset ideas container
+            const ideasContainer = document.getElementById('ideasContainer');
+            ideasContainer.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <span class="text-green-400">💡</span>
+                    <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea 1...">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-green-400">💡</span>
+                    <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea 2...">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-green-400">💡</span>
+                    <input type="text" class="flex-1 p-2 bg-white/10 rounded text-white placeholder-gray-400" placeholder="Idea 3...">
+                </div>
+            `;
+            
+            // Show scenario selection
+            document.getElementById('activityResults').classList.add('hidden');
+            document.getElementById('activityContent').classList.add('hidden');
+            document.getElementById('scenarioSelection').classList.remove('hidden');
+        }
+
+        // Add event listeners for POV updates
+        document.addEventListener('DOMContentLoaded', function() {
+            ['povUser', 'povNeed', 'povInsight'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', updatePOV);
+                }
+            });
+        });
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        function showPhaseDetail(phase) {
+            currentSlide = phase + 2; // Phases start from slide 3
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Initialize - Start with the activity slide
+        showSlide(8);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d238f566cb4869',t:'MTc1NzU0MTg4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
